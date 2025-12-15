@@ -8,19 +8,19 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/livros")
 public class LivroController {
 
-    private final LivroRepository repository;
+    private final LivroService service;
 
-    public LivroController(LivroRepository repository) {
-        this.repository = repository;
+    public LivroController(LivroService service) {
+        this.service = service;
     }
 
     @GetMapping
     public List<Livro> listarTodos(){
-        return repository.findAll();
+        return service.ListarTodos();
     }
 
     @PostMapping
     public Livro cadastrar(@RequestBody Livro livro){
-        return repository.save(livro);
+        return service.salvar(livro);
     }
 }

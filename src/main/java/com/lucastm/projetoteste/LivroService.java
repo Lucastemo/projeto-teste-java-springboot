@@ -1,0 +1,26 @@
+package com.lucastm.projetoteste;
+
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class LivroService {
+
+    private final LivroRepository repository;
+
+    public LivroService(LivroRepository repository){
+        this.repository = repository;
+    }
+
+    public List<Livro> ListarTodos(){
+        return repository.findAll();
+    }
+
+    public Livro salvar(Livro livro){
+        if (repository.existsByTitulo(livro.getTitulo())) {
+            throw new IllegalArgumentException("Um livro com este título já foi cadastrado!");
+        }
+        return repository.save(livro);
+    }
+}
