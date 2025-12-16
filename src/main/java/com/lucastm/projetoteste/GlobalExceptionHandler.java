@@ -8,8 +8,8 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<ErroResposta> tratarErroDeArgumento(IllegalArgumentException e){
+    @ExceptionHandler(LivroDuplicadoException.class)
+    public ResponseEntity<ErroResposta> tratarErroDeArgumento(LivroDuplicadoException e){
         ErroResposta erro = new ErroResposta(
                 HttpStatus.CONFLICT.value(),
                 e.getMessage()

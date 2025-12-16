@@ -19,7 +19,7 @@ public class LivroService {
 
     public Livro salvar(Livro livro){
         if (repository.existsByTitulo(livro.getTitulo())) {
-            throw new IllegalArgumentException("Um livro com este título já foi cadastrado!");
+            throw new LivroDuplicadoException("Um livro com este título já foi cadastrado!");
         }
         return repository.save(livro);
     }
