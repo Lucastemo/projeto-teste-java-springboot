@@ -2,6 +2,7 @@ package com.lucastm.projetoteste;
 
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -33,5 +34,11 @@ public class LivroController {
     @PostMapping
     public Livro cadastrar(@RequestBody Livro livro){
         return service.salvar(livro);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deletarPorId(@PathVariable Long id){
+        service.deletar(id);
+        return ResponseEntity.noContent().build();
     }
 }

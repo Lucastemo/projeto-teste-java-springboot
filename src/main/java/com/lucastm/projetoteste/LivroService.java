@@ -1,5 +1,6 @@
 package com.lucastm.projetoteste;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -31,5 +32,12 @@ public class LivroService {
             throw new LivroDuplicadoException("Um livro com este título já foi cadastrado!");
         }
         return repository.save(livro);
+    }
+
+    public void deletar(Long id){
+        if(!repository.existsById(id)){
+            throw new LivroNaoEncontradoException("Livro não encontrado!");
+        }
+        repository.deleteById(id);
     }
 }
