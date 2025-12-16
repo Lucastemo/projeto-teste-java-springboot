@@ -16,4 +16,13 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity.status(HttpStatus.CONFLICT).body(erro);
     }
+
+    @ExceptionHandler(LivroNaoEncontradoException.class)
+    public ResponseEntity<ErroResposta> tratarLivroNaoEncontrado(LivroNaoEncontradoException e){
+        ErroResposta erro = new ErroResposta(
+                HttpStatus.NOT_FOUND.value(),
+                e.getMessage()
+        );
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(erro);
+    }
 }

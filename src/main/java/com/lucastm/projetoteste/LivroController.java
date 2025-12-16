@@ -2,6 +2,7 @@ package com.lucastm.projetoteste;
 
 import java.util.List;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -17,6 +18,11 @@ public class LivroController {
     @GetMapping
     public List<Livro> listarTodos(){
         return service.ListarTodos();
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Livro> buscarPorId(@PathVariable Long id){
+        return ResponseEntity.ok(service.buscarPorId(id));
     }
 
     @PostMapping

@@ -17,6 +17,11 @@ public class LivroService {
         return repository.findAll();
     }
 
+    public Livro buscarPorId(Long id){
+        return repository.findById(id)
+                .orElseThrow(() -> new LivroNaoEncontradoException("Livro não encontrado!"));
+    }
+
     public Livro salvar(Livro livro){
         if (repository.existsByTitulo(livro.getTitulo())) {
             throw new LivroDuplicadoException("Um livro com este título já foi cadastrado!");
