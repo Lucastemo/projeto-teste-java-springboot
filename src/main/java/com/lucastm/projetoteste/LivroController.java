@@ -21,8 +21,13 @@ public class LivroController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Livro> buscarPorId(@PathVariable Long id){
+    public ResponseEntity<Livro> buscarPorId(@PathVariable Long id) {
         return ResponseEntity.ok(service.buscarPorId(id));
+    }
+
+    @GetMapping("/pesquisa")
+    public ResponseEntity<List<Livro>> buscarPorAno(@RequestParam(required = false) Integer ano){
+        return ResponseEntity.ok(service.buscarPorAno(ano));
     }
 
     @PostMapping

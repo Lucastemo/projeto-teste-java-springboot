@@ -22,6 +22,10 @@ public class LivroService {
                 .orElseThrow(() -> new LivroNaoEncontradoException("Livro não encontrado!"));
     }
 
+    public List<Livro> buscarPorAno(Integer ano){
+        return ano != null ? repository.findByAnoPublicacao(ano) : repository.findAll();
+    }
+
     public Livro salvar(Livro livro){
         if (repository.existsByTitulo(livro.getTitulo())) {
             throw new LivroDuplicadoException("Um livro com este título já foi cadastrado!");
