@@ -4,6 +4,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.validation.constraints.*;
 
 @Entity
 public class Livro {
@@ -12,8 +13,14 @@ public class Livro {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long ID;
 
+    @NotBlank(message = "O título é obrigatório")
     private String titulo;
+
+    @NotBlank(message = "O nome do autor é obrigatório")
     private String autor;
+
+    @NotNull(message = "O ano de publicação do livro é obrigatório")
+    @Min(value = 1000, message = "O ano de publicação precisa ser maior que 1000")
     private Integer anoPublicacao;
 
     public Livro(){

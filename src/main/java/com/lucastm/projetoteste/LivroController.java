@@ -2,6 +2,7 @@ package com.lucastm.projetoteste;
 
 import java.util.List;
 
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -32,7 +33,7 @@ public class LivroController {
     }
 
     @PostMapping
-    public Livro cadastrar(@RequestBody Livro livro){
+    public Livro cadastrar(@RequestBody @Valid Livro livro){
         return service.salvar(livro);
     }
 
