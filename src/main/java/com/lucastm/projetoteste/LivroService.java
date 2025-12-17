@@ -40,4 +40,13 @@ public class LivroService {
         }
         repository.deleteById(id);
     }
+
+    public Livro atualizar(Long id, Livro livro){
+        Livro livroEncontrado = repository.findById(id)
+                .orElseThrow(() -> new LivroNaoEncontradoException("Livro não encontrado!"));
+        livroEncontrado.setTitulo(livro.getTitulo() != null ? livro.getTitulo() : livroEncontrado.getTitulo());
+        livroEncontrado.setAutor(livro.getAutor() != null ? livro.getAutor() : livroEncontrado.getAutor());
+        livroEncontrado.setAnoPublicacao(livro.getAnoPublicacao() != null ? livro.getAnoPublicacao() : livroEncontrado.getAnoPublicacao());
+        return repository.save(livroEncontrado);
+    }
 }

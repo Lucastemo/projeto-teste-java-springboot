@@ -36,6 +36,11 @@ public class LivroController {
         return service.salvar(livro);
     }
 
+    @PutMapping("/{id}")
+    public ResponseEntity<Livro> atualizar(@PathVariable Long id, @RequestBody Livro livro){
+        return ResponseEntity.ok(service.atualizar(id, livro));
+    }
+
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deletarPorId(@PathVariable Long id){
         service.deletar(id);
